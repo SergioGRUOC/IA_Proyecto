@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horóscopo generativo: 12 signos, 12 visiones</title>
+  <meta name="description" content="Experiencia web que combina lecturas breves y poéticas de los 12 signos con ilustraciones generadas por IA. Prototipo accesible y responsive.">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#app" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header" role="banner">
+    <h1>Horóscopo generativo: 12 signos, 12 visiones</h1>
+    <p class="intro">Explora los doce signos del zodiaco. Elige uno para ver una ilustración generada por IA y una predicción breve y clara para tu día.</p>
+  </header>
+
+  <main id="app" role="main">
+    <section id="grid" class="grid" aria-label="Listado de signos del zodiaco">
+      <!-- Tarjetas de signos: usa tus imágenes en assets/images/*.png -->
+      <button class="card" data-sign="aries"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/aries.png" alt="Aries"/></div><span>Aries</span></button>
+      <button class="card" data-sign="tauro"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/tauro.png" alt="Tauro"/></div><span>Tauro</span></button>
+      <button class="card" data-sign="geminis"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/geminis.png" alt="Géminis"/></div><span>Géminis</span></button>
+      <button class="card" data-sign="cancer"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/cancer.png" alt="Cáncer"/></div><span>Cáncer</span></button>
+      <button class="card" data-sign="leo"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/leo.png" alt="Leo"/></div><span>Leo</span></button>
+      <button class="card" data-sign="virgo"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/virgo.png" alt="Virgo"/></div><span>Virgo</span></button>
+      <button class="card" data-sign="libra"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/libra.png" alt="Libra"/></div><span>Libra</span></button>
+      <button class="card" data-sign="escorpio"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/escorpio.png" alt="Escorpio"/></div><span>Escorpio</span></button>
+      <button class="card" data-sign="sagitario"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/sagitario.png" alt="Sagitario"/></div><span>Sagitario</span></button>
+      <button class="card" data-sign="capricornio"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/capricornio.png" alt="Capricornio"/></div><span>Capricornio</span></button>
+      <button class="card" data-sign="acuario"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/acuario.png" alt="Acuario"/></div><span>Acuario</span></button>
+      <button class="card" data-sign="piscis"><div class="thumb"><img loading="lazy" decoding="async" src="assets/images/piscis.png" alt="Piscis"/></div><span>Piscis</span></button>
+    </section>
+
+    <section id="detail" class="detail hidden" aria-label="Detalle del signo seleccionado">
+      <div class="detail-card">
+        <div class="detail-top">
+          <nav class="breadcrumbs" aria-label="Migas de pan">
+            <a href="#" id="back" aria-label="Volver al inicio">Inicio</a> &rsaquo; <strong id="crumb-sign" aria-current="page">Signo</strong>
+          </nav>
+          <button id="switch" class="switch" type="button">Cambiar signo</button>
+        </div>
+        <div class="detail-content">
+          <div class="art">
+            <img id="detail-img" src="assets/images/placeholder.png" alt="Ilustración del signo seleccionado" />
+          </div>
+          <div class="text">
+            <h2 id="detail-title">Signo</h2>
+            <p id="detail-text"></p>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <button id="prev" type="button" aria-label="Ver signo anterior">← Anterior</button>
+          <button id="home" type="button" aria-label="Volver al inicio">Volver al inicio</button>
+          <button id="next" type="button" aria-label="Ver signo siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>Proyecto académico. Textos e imágenes generados con IA (curaduría humana).</small>
+  </footer>
+
+  <script>
+  // DATA y NAMES se inyectan aquí para mantener el prototipo autocontenido.
+  const DATA = {
+    "aries": "El fuego que te habita es impulso y creación, una chispa que enciende senderos aún inexplorados. Cada paso tuyo abre camino, aunque otros duden en seguirte. La valentía no siempre está en ganar, sino en atreverte a empezar.\nEl universo hoy te recuerda que no tienes que correr para llegar primero, basta con confiar en tu ritmo. Si tropiezas, la caída será semilla de aprendizaje. Permite que tu pasión sea brújula, y descubrirás que tu fuerza más grande no es conquistar, sino inspirar a otros con tu coraje.",
+    "tauro": "La tierra bajo tus pies es firme, y en ella aprendes la paciencia de lo que crece lento pero seguro. Tu esencia es calma, pero también resistencia, como la raíz que sostiene al árbol en la tormenta. La vida hoy te invita a disfrutar de lo sencillo: una conversación sincera, un instante de belleza, un gesto auténtico.\nTu perseverancia es el puente entre el deseo y la realidad. No te dejes arrastrar por la prisa de quienes corren, porque tu fuerza está en lo constante. El universo te recuerda que aquello que se cultiva con amor perdura más allá del tiempo.",
+    "geminis": "Tu mente es un río de preguntas, y en cada duda se esconde una puerta hacia nuevos horizontes. La dualidad que llevas dentro no es un conflicto, sino una riqueza: eres puente entre mundos, voces y perspectivas. Hoy las palabras fluyen en ti como viento ligero, y en el intercambio encuentras tu verdad.\nNo temas a la dispersión: de cada fragmento nace una historia, y en tu capacidad de conectar está tu don más grande. Escuchar es tan poderoso como hablar, y tu magia está en equilibrar ambos. Eres la voz que enlaza y la curiosidad que abre caminos.",
+    "cancer": "Tu corazón es un refugio donde otros encuentran calma. La ternura con la que abrazas el mundo es tu fortaleza, aunque a veces la confundas con fragilidad. Hoy el universo te invita a recordar que el hogar no siempre es un lugar físico, sino un espacio que se crea en la mirada, en la palabra, en el gesto.\nLa sensibilidad que sientes como un peso es también tu brújula. En ella hay una sabiduría antigua que te enseña a proteger, a nutrir y a sanar. Confía en que tu cuidado no es debilidad: es la fuerza que sostiene silenciosamente a los demás.",
+    "leo": "El sol que arde en ti ilumina no solo tu camino, sino el de quienes te rodean. Tu energía vital es un fuego cálido que atrae y sostiene, un faro que recuerda a los demás que no están solos. La confianza que desprendes abre puertas que parecían cerradas, y tu generosidad convierte la admiración en gratitud.\nHoy el universo te invita a recordar que tu brillo no depende de la aprobación ajena, sino de tu capacidad de dar sin esperar. Si alguna sombra cruza tu ánimo, obsérvala como parte de la danza de la luz: sin noche no habría amanecer. La verdadera grandeza no se impone, se comparte. Y en tu gesto de entrega se esconde la esencia de tu fuerza.",
+    "virgo": "En los detalles descubres un orden que otros no perciben. Tu mirada minuciosa revela la belleza escondida en lo pequeño, y tu constancia construye lo que parece imposible. Hoy el universo te recuerda que la perfección no está en lo impecable, sino en lo auténtico.\nTu disciplina es una herramienta, no una cadena: úsala para crear, no para limitarte. A veces basta con soltar el control y confiar en que la vida también sabe organizarse sola. Tu capacidad de análisis es medicina para el caos, pero tu ternura es el verdadero regalo que ofreces.",
+    "libra": "Equilibras sombras y luces como si llevaras en las manos las balanzas del mundo. Tu búsqueda de armonía es una danza sutil entre lo justo y lo bello. Hoy se te invita a recordar que decidir no siempre significa perder, sino elegir el camino que mejor resuene con tu corazón.\nTu capacidad de ver todas las caras de una situación es un don, aunque a veces te haga dudar. Confía en que la belleza no está en el extremo, sino en el punto medio donde todo dialoga. Tu arte está en crear unión, y ese es el reflejo de tu verdadera fuerza.",
+    "escorpio": "Tus profundidades son océanos de misterio, y en ellos se esconde el poder de la transformación. No temes a la oscuridad porque sabes que es allí donde germina lo nuevo. Hoy el universo te recuerda que tu capacidad de renacer de las cenizas no es maldición, sino bendición.\nLo que otros temen mirar, tú lo abrazas con valentía. En tu intensidad hay vida, pasión y verdad. Confía en que tu fuerza no está en controlar, sino en permitir que incluso lo doloroso se convierta en motor de cambio. Cada caída es un inicio disfrazado.",
+    "sagitario": "Tu espíritu se enciende en cada horizonte abierto, en cada viaje real o imaginado. La aventura es tu manera de comprender el mundo, y en cada paso descubres que la libertad es también un estado interior. Hoy se te invita a buscar no solo lo lejano, sino también lo cercano que olvidaste mirar.\nTu optimismo es contagioso, una flecha que apunta hacia lo posible. Confía en que tu risa, tu curiosidad y tu esperanza son luz para quienes dudan. La verdad que persigues no está en una meta final, sino en el trayecto que recorres con alegría.",
+    "capricornio": "La montaña que asciendes con paciencia es también reflejo de tu interior. Tu disciplina no es rigidez, sino la fuerza de quien sabe que lo grande se construye con pasos pequeños. Hoy el universo te recuerda que la cima no es el único destino: también hay belleza en el ascenso.\nTu ambición es noble cuando nace del esfuerzo sincero. Confía en que cada avance, aunque lento, moldea tu carácter y tu futuro. Si la carga parece pesada, recuerda que incluso la roca más dura se transforma con el tiempo. Tu constancia es tu verdadero poder.",
+    "acuario": "Tu mente es un torbellino de ideas que parecen adelantarse al tiempo. El futuro habita en ti porque te atreves a imaginarlo distinto. Hoy el universo te invita a no temer tu rareza, pues en ella se encuentra la semilla del cambio.\nTus pensamientos son estrellas fugaces: brillan, inspiran y se multiplican. Confía en que lo que ahora parece utopía mañana puede ser realidad. Tu don está en desafiar lo establecido, en recordar al mundo que siempre hay otras maneras de vivir, pensar y soñar.",
+    "piscis": "Tu corazón es un océano donde todos encuentran reflejo. La compasión con la que miras al mundo es un puente invisible entre lo humano y lo divino. Hoy se te invita a confiar en tu sensibilidad, porque lo que percibes en silencio también tiene valor.\nTus sueños son lenguajes que otros no comprenden, pero que contienen verdades profundas. No huyas de ellos: en su fluidez está tu fortaleza. Confía en que tu ternura no es debilidad, sino la corriente que suaviza los bordes más duros de la vida."
+  };
+  const NAMES = {"aries": "Aries", "tauro": "Tauro", "geminis": "Géminis", "cancer": "Cáncer", "leo": "Leo", "virgo": "Virgo", "libra": "Libra", "escorpio": "Escorpio", "sagitario": "Sagitario", "capricornio": "Capricornio", "acuario": "Acuario", "piscis": "Piscis"};
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
